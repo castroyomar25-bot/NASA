@@ -1,0 +1,362 @@
+/* NASA Themed CSS */
+
+:root {
+  --bg: #040714;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(255, 255, 255, 0.14);
+  --text: #f8f9ff;
+  --muted: #9aa6c5;
+  --accent: #ff1b2d;
+  --accent-soft: rgba(255, 27, 45, 0.12);
+  --border: rgba(255, 255, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top left, rgba(64, 127, 255, 0.12), transparent 20%),
+              radial-gradient(circle at bottom right, rgba(255, 27, 45, 0.12), transparent 25%),
+              linear-gradient(180deg, #050714 0%, #02040d 100%);
+  color: var(--text);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.14) 1px, transparent 1px),
+                    radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 40px 40px, 80px 80px;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: -1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 40px;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-image {
+  width: 54px;
+  height: auto;
+}
+
+.logo h2 {
+  margin: 0;
+  letter-spacing: 0.18em;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #ffffff;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 40px 40px;
+  gap: 36px;
+}
+
+.hero-text {
+  width: min(900px, 100%);
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #ffffff;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 4vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: #fffcfc;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 24px auto 0;
+  color: #ffffff;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  background: linear-gradient(135deg, #ff1b2d, #ff8459);
+  color: #fff;
+  box-shadow: 0 15px 35px rgba(255, 27, 45, 0.24);
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff !important;
+}
+
+.hero-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 20px;
+  width: min(900px, 100%);
+}
+
+.hero-images img {
+  width: 100%;
+  height: 320px;
+  border-radius: 50px;
+  object-fit: cover;
+  box-shadow: 0 30px 70px rgba(1, 18, 252, 0.938);
+  border: 1px solid rgb(255, 254, 254);
+}
+
+.hero-images img:nth-child(1) {
+  justify-self: start;
+}
+
+.hero-images img:nth-child(2) {
+  justify-self: end;
+}
+
+.carousel-section {
+  max-width: 900px;
+  margin: 0 auto 50px;
+  padding: 0 20px;
+}
+
+.titulo-carousel {
+  margin: 0 0 24px;
+  font-size: 2rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.carousel {
+  border-radius: 50px;
+  overflow: hidden;
+  border: 1px solid rgb(255, 255, 255);
+  box-shadow: 0 30px 70px rgb(1, 69, 255);
+}
+
+.carousel-inner img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgb(255, 255, 255);
+}
+
+.carousel-indicators .active {
+  background-color: var(--accent);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+
+.planetas-intro {
+  background: #000000;
+  color: #ffffff !important;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+.planetas-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+.planetas-list li {
+  color: #000000 !important;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  padding: 0 20px 50px;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.card {
+  background: #000000;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 30px;
+  border-radius: 28px;
+  backdrop-filter: blur(14px);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.4rem;
+  color: #000000;
+}
+
+.card p {
+  color: #000000;
+  line-height: 1.8;
+}
+
+.misiones ul {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+.misiones li {
+  margin-bottom: 18px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.925);
+  border: 1px solid rgba(0, 17, 255, 0.925);
+}
+
+.misiones h4 {
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.misiones p {
+  margin: 0;
+  color: #fffcfc;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px 50px;
+  border-top: 1px solid rgb(255, 0, 0);
+  color: #ffffff;
+}
+
+@media (max-width: 840px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding: 40px 20px 30px;
+  }
+
+  .hero-images {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-images img {
+    height: 260px;
+  }
+
+  .hero-images img:nth-child(1),
+  .hero-images img:nth-child(2) {
+    justify-self: center;
+  }
+
+  .cards {
+    padding: 0 16px 40px;
+  }
+
+  .carousel-inner img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 520px) {
+  header {
+    align-items: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+}
